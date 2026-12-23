@@ -24,10 +24,8 @@ ApiLab is intentionally a small, one-shot GET checker for URLs that users explic
 
 ## Development setup
 
-The commands below use `sillynobu` as a placeholder; replace it with the GitHub account or organization hosting the repository or your fork.
-
 1. Fork the repository on GitHub.
-2. Clone your fork and enter the directory:
+2. Clone your fork and enter the directory, using your fork's URL (the upstream URL is shown as an example):
 
    ```sh
    git clone https://github.com/sillynobu/ApiLab.git
@@ -117,7 +115,7 @@ Documentation is part of the change. README content must stay aligned with the i
 
 - Document only implemented and tested flags, options, and behavior.
 - Do not invent badges, download counts, stars, screenshots, or platform support.
-- Clearly label placeholders such as `sillynobu` and `nobu`; do not present them as real values.
+- Clearly label placeholders such as `YOUR_USERNAME` and `YOUR NAME`; do not present them as real values.
 - Use generic example domains only (`example.com` subdomains); never include real private API URLs, tokens, personal usernames, local paths, or machine names.
 - If you change an example error message or terminal output, update the matching README section and `docs/VERIFICATION.md`.
 - If a feature cannot be verified in your environment, say so explicitly instead of claiming support.

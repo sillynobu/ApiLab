@@ -13,14 +13,14 @@ Security fixes are provided for the latest release on the default branch.
 
 Please report security vulnerabilities **privately**. Do not open a public GitHub issue, discussion, or pull request containing vulnerability details.
 
-Once this repository is published on GitHub, use GitHub's private vulnerability reporting:
+Use GitHub's private vulnerability reporting:
 
 1. Open the repository on GitHub.
 2. Select the **Security** tab.
 3. Under **Reporting**, select **Report a vulnerability**.
 4. Submit the report through the private GitHub advisory form.
 
-This repository uses the `sillynobu/ApiLab` placeholder until it is published; no private contact address is included here. If private vulnerability reporting is not enabled on the published repository, ask the maintainer to enable it through the repository's Security settings rather than disclosing details publicly.
+Reports are submitted through GitHub's private advisory form, so no private email address is published here. If private vulnerability reporting is not enabled on the repository, ask the maintainer to enable it through the repository's Security settings rather than disclosing details publicly.
 
 ### What to include
 

@@ -35,7 +35,7 @@ ApiLab is intentionally narrow: it only tests URLs you type or paste, it does no
 
 The package name is `apilab`, the installed command is `apilab`, and the current version is `1.0.0` (see [package.json](package.json)).
 
-> **Repository placeholders:** This source tree uses `sillynobu` and `nobu` as placeholders in `package.json` and `LICENSE`. Replace them with your own details before publishing. The commands that contain `sillynobu` only work after the repository exists at that GitHub path.
+The public repository is [github.com/sillynobu/ApiLab](https://github.com/sillynobu/ApiLab).
 
 ## 2. Features
 
@@ -69,7 +69,7 @@ The package name is `apilab`, the installed command is `apilab`, and the current
 
 ## 4. Installation
 
-The repository URL below uses the `sillynobu` placeholder. It works once you have created the GitHub repository at that path, or when you substitute the URL of your fork or clone. The local clone, install, and test workflow was verified from a clean clone during release checks; see [docs/VERIFICATION.md](docs/VERIFICATION.md).
+Clone the repository from GitHub and install dependencies. The clone, install, and test workflow was verified from a fresh GitHub clone; see [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ```sh
 git clone https://github.com/sillynobu/ApiLab.git
@@ -112,13 +112,13 @@ node src/index.js
 
 ## 5. Global installation
 
-Once the repository is published, install the package globally from GitHub:
+Install the package globally from GitHub:
 
 ```sh
 npm install -g github:sillynobu/ApiLab
 ```
 
-Replace `sillynobu` with the GitHub account or organization that owns the repository. The exact `github:sillynobu/ApiLab` URL is a template and cannot be executed until the repository is published under that name. GitHub-hosted installation uses the same `bin` configuration as the other install methods.
+This installs the package from the default branch of [sillynobu/ApiLab](https://github.com/sillynobu/ApiLab) and uses the same `bin` configuration as the other install methods.
 
 You can also install globally from a local clone or extracted release:
 
@@ -127,7 +127,7 @@ cd ApiLab
 npm install -g .
 ```
 
-After a global install, run `apilab` from any directory. The global command workflow was verified on Windows with `npm link` and `npm install -g .`; the exact GitHub template URL was not executed because no remote repository exists in this workspace.
+After a global install, run `apilab` from any directory. The GitHub install, `npm link`, and local `npm install -g .` workflows were verified on Windows; see [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ## 6. Launch commands
 
@@ -444,7 +444,7 @@ ApiLab is written with Node.js built-ins and the cross-platform `clipboardy` dep
 
 | Operating system | Verification status | Notes |
 | --- | --- | --- |
-| **Windows** (tested on Windows 10 x64, build 19045) | **Verified** | Automated tests pass on Node.js `22.20.0` and `24.18.0`; `npm install`, `npm ci`, `npm link`, `npm install -g .`, the `apilab` command, interactive prompts, ANSI color output, `Ctrl+C`, and a real clipboard copy (with restoration) were exercised on Windows. |
+| **Windows** (tested on Windows 10 x64, build 19045) | **Verified** | Automated tests pass on Node.js `22.20.0` and `24.18.0`; `npm install`, `npm ci`, `npm link`, `npm install -g .`, `npm install -g github:sillynobu/ApiLab`, the `apilab` command, interactive prompts, ANSI color output, `Ctrl+C`, and a real clipboard copy (with restoration) were exercised on Windows. |
 | **Linux** | **Partially verified** | The automated suite available at the time (75 tests, including executable spawn and piped CLI tests) passed under Alpine Linux 3.23 in WSL with Node.js `24.24.0`. That environment was headless, and the later unexpected-error test was verified on Windows only, so the interactive terminal UI and real Linux clipboard behavior remain unverified. Clipboard copy requires X11 or Wayland with `wl-clipboard`. |
 | **macOS** | **Not runtime-verified in this environment** | The implementation uses only Node.js built-ins and `clipboardy`'s macOS `pbcopy` support; execution and real clipboard behavior were not tested on macOS here. |
 
@@ -562,7 +562,7 @@ See [docs/VERIFICATION.md](docs/VERIFICATION.md) for the feature-to-source-to-te
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow. In short:
 
 1. Fork the repository on GitHub.
-2. Clone your fork, replacing `sillynobu` with your GitHub username:
+2. Clone your fork and enter the directory, using your fork's URL (the upstream URL is shown as an example):
 
    ```sh
    git clone https://github.com/sillynobu/ApiLab.git
@@ -618,4 +618,4 @@ No absolute local filesystem paths, personal IP addresses, personal API URLs, cr
 
 ApiLab is released under the [MIT License](LICENSE).
 
-The copyright line in `LICENSE` currently reads `Copyright (c) 2026 nobu`. Replace `nobu` with the actual copyright holder before publishing. No ownership is claimed by this placeholder.
+The copyright line in `LICENSE` reads `Copyright (c) 2026 nobu`.
