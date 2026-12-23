@@ -1,0 +1,40 @@
+{
+  "name": "apilab",
+  "version": "1.0.0",
+  "description": "Interactive terminal CLI for testing the HTTP APIs you explicitly enter.",
+  "type": "module",
+  "bin": {
+    "apilab": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage \"tests/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "api",
+    "cli",
+    "http",
+    "testing",
+    "terminal",
+    "developer-tools"
+  ],
+  "author": "YOUR NAME",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_USERNAME/ApiLab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/ApiLab/issues"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/ApiLab#readme",
+  "dependencies": {
+    "cli-table3": "^0.6.5",
+    "clipboardy": "^5.3.2",
+    "picocolors": "^1.1.1"
+  }
+}

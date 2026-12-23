@@ -1,0 +1,32 @@
+# Development-only files (never part of the published package)
+tests/
+coverage/
+.nyc_output/
+.github/
+.vscode/
+.idea/
+.editorconfig
+.gitattributes
+.gitignore
+.npmignore
+*.test.js
+*.log
+*.tgz
+
+# Local environment and secret files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+*.secrets
+.npmrc
+.yarnrc
+credentials.json
+secrets.json
+secrets.*
+auth.json
+*.token
+*.credentials
