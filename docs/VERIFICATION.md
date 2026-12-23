@@ -5,7 +5,7 @@ This internal verification record maps each documented README feature to its sou
 ## Verification environment
 
 - **Windows:** Windows 10 x64 (build 19045); Node.js `22.20.0` and `24.18.0`; npm `11.16.0`; Git `2.55.0`.
-- **Linux:** Alpine Linux `3.23` under WSL (headless); Node.js `24.24.0`. The automated suite available at that point (75 tests) was run against the working tree using the dependencies installed by npm; no graphical display or system clipboard was available. The npm install workflow was not separately executed inside this minimal WSL environment.
+- **Linux:** Alpine Linux `3.23` under WSL (headless); Node.js `24.24.0`. The automated suite available at that point (75 tests) was run against the working tree using the repository's existing `node_modules` (installed on Windows; the runtime dependencies are pure JavaScript for these tests); no graphical display or system clipboard was available. The npm install workflow was not separately executed inside this minimal WSL environment.
 - **macOS:** Not available in this environment.
 - **Network:** Automated tests and documentation captures used local mock HTTP servers only. No real external API or private service was contacted.
 
@@ -88,9 +88,9 @@ This internal verification record maps each documented README feature to its sou
 
 | Command / check | Evidence | Result |
 | --- | --- | --- |
-| `npm install` | Run in the project directory; installed the dependency tree from the public npm registry with 0 reported vulnerabilities. Clean-clone `npm ci` run recorded below. | PASS |
-| `npm ci` | Clean-clone install from `package-lock.json` recorded below. | PENDING |
-| `npm test` | Windows Node `24.18.0`: 76/76 pass. Windows Node `22.20.0`: 76/76 pass. Alpine Linux WSL Node `24.24.0`: 75/75 pass (suite before the unexpected-error test was added). | PASS |
+| `npm install` | Run in the project directory; installed 59 packages from the public npm registry (`package-lock.json` updated) with 0 reported vulnerabilities. | PASS |
+| `npm ci` | Clean clone of the release commit: installed 59 packages from `package-lock.json` (exit 0); `node_modules/` remained untracked. | PASS |
+| `npm test` | Windows Node `24.18.0`: 76/76 pass. Windows Node `22.20.0`: 76/76 pass. Alpine Linux WSL Node `24.24.0`: 75/75 pass (suite before the unexpected-error test was added). Clean clone on Windows Node `24.18.0`: 76/76 pass. | PASS |
 | `npm run test:coverage` | Windows Node `24.18.0`: 98.37% line, 95.37% branch, 94.92% function across measured files. | PASS |
 | `npm link` | Registers `apilab` via the `bin` entry; `apilab --version` prints `1.0.0` and exits 0. | PASS |
 | `apilab` (interactive) | ConPTY interactive run with six generic example URLs, action `1`; exit 0; real clipboard copy confirmed; original clipboard restored. | PASS |
@@ -98,13 +98,13 @@ This internal verification record maps each documented README feature to its sou
 | `apilab --version` | Prints `1.0.0` and exits 0. | PASS |
 | `apilab --concurrency 3 --timeout 5000` | Piped run against local mock route printed `Testing 1 API (concurrency 3, timeout 5.00s)...`, table, summary, and menu; exit 0. | PASS |
 | `npm start` | Piped run against local mock route completed with table, summary, working list, menu; exit 0. | PASS |
-| `node src/index.js` | Executable tests spawn this entry point via `process.execPath`; manual `node src/index.js --help`/piped runs also verified. | PASS |
+| `node src/index.js` | Executable tests spawn this entry point via `process.execPath`; manual `node src/index.js --help` exited 0 and a piped `node src/index.js --concurrency 3 --timeout 5000` mock run exited 0. | PASS |
 | `npm install -g .` | Verified in the default global prefix and in an isolated temporary prefix; `apilab --version` printed `1.0.0` and exited 0 from the installed copy. | PASS |
 | `npm install -g . --prefix <temp>` | Installed `apilab`, `apilab.cmd`, and `apilab.ps1` shims in an isolated prefix; shim `--version` worked. | PASS |
-| `npm install -g github:YOUR_USERNAME/ApiLab` | Exact URL is a template with no existing GitHub repository; explicitly marked unverified in README. Local git-protocol equivalent recorded below. | UNVERIFIED (placeholder) |
-| `npm pack --dry-run` / tarball contents | Recorded below. | PENDING |
-| `npm audit --omit=dev` | Recorded below. | PENDING |
-| `git clone` + `npm ci` + `npm test` from a clean clone | Recorded below. | PENDING |
+| `npm install -g github:YOUR_USERNAME/ApiLab` | Exact URL is a placeholder with no existing GitHub repository; explicitly marked unverified in README. Local git-protocol equivalent recorded below. | UNVERIFIED (placeholder) |
+| `npm pack --dry-run` / tarball contents | `npm pack --dry-run --json` listed 17 files (runtime docs + 11 source files + `package.json`); the built `apilab-1.0.0.tgz` installed into an isolated prefix and its shim passed `--version`, `--help`, and a piped mock run. Details below. | PASS |
+| `npm audit --omit=dev` | `found 0 vulnerabilities` (exit 0). | PASS |
+| `git clone` + `npm ci` + `npm test` from a clean clone | Clean clone of the local repository (final release commit), `npm ci` (59 packages), `npm test` 76/76 pass, `npm start` piped mock run exit 0, `git status --short` empty. Details below. | PASS |
 | `apilab` / Ctrl+C behavior | Manual ConPTY checks: interactive flow completed; Ctrl+C produced `Cancelled.` and exit status 130. | PASS |
 | Real clipboard copy on Windows | Manual desktop check: working URLs copied on separate lines, confirmation shown; original text clipboard restored without reading it into documentation. | PASS |
 
@@ -115,9 +115,21 @@ This internal verification record maps each documented README feature to its sou
 - Ctrl+C was exercised twice through the pseudo-terminal (sending the Ctrl+C byte and a console interrupt); both exited with status 130 and printed `Cancelled.`.
 - A forced-color piped run (`FORCE_COLOR=1`, `NO_COLOR` unset) was inspected to confirm ANSI color codes and table alignment; automated tests cover the palette and table color mapping.
 
+## Clean clone, packaging, and install evidence
+
+- **Clean clone:** A fresh clone of the final release commit in a temporary directory was installed with `npm ci --no-audit --no-fund` (59 packages, exit 0), then `npm test` passed all 76 tests (exit 0). A piped `npm start` run in the clone against the local mock routes printed the table, summary, `WORKING APIS`, and menu with exit 0, and `git status --short` was empty before and after. This verifies that ignored/generated files such as `node_modules/` are not needed in Git.
+- **Package contents:** `npm pack --dry-run --json` and the built `apilab-1.0.0.tgz` contain exactly 17 entries: `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `docs/VERIFICATION.md`, `package.json`, and the 11 files under `src/`. Tests, dotfiles, logs, archives, and environment files are excluded by `.npmignore`; npm excludes `package-lock.json` from the published tarball automatically.
+- **Tarball install:** `npm install -g <temp>/apilab-1.0.0.tgz --prefix <temp-prefix>` installed the tarball into an isolated prefix (60 packages including dependencies). The installed `apilab.cmd` shim printed `1.0.0` for `--version`, printed the documented help for `--help`, and completed a piped local-mock run (`Testing 1 API (concurrency 3, timeout 5.00s)...`, `200 OK`, summary, `WORKING APIS`) with exit 0. The installed tree contains `docs/VERIFICATION.md` and no `tests/` directory.
+- **Local Git-protocol install:** `npm install -g git+file://<local-repository> --prefix <temp-prefix>` installed the package into an isolated prefix (60 packages). Its shim printed `1.0.0` and completed a piped local-mock run with exit 0. This is the closest locally executable equivalent to `npm install -g github:YOUR_USERNAME/ApiLab`; the GitHub URL itself remains unverified until a real repository exists.
+- **Lockfile and audit:** `package-lock.json` is lockfile version 3 with 60 package entries (root plus 59 resolved packages). The root entry matches `apilab@1.0.0`, MIT, and the three declared dependency ranges. All 59 `resolved` URLs point to `https://registry.npmjs.org/`. `npm audit --omit=dev` reported `found 0 vulnerabilities` (exit 0).
+
 ## Security and privacy audit
 
-PENDING — results of the tracked-file scan, `git ls-files`, `npm pack` inspection, lockfile check, and Git history check are recorded here after the release checks.
+- **Tracked files:** `git ls-files` listed 35 files: source, tests, docs, package metadata/lockfile, and configuration dotfiles. No `node_modules/`, `.env*`, logs, coverage output, `*.tgz` archives, or editor directories are tracked. `git check-ignore -v` confirmed `.gitignore` ignores `node_modules/`, `.env`, `.env.local`, `coverage/lcov.info`, `dist/file`, `*.tgz`, `*.log`, `.vscode/`, and `.idea/`.
+- **Tracked-file content scan:** All 35 files were scanned for Windows and Unix user paths, email addresses, common token/API-key prefixes, private-key blocks, IPv4 addresses, and developer username paths. No secrets, credentials, private keys, personal email addresses, LAN/public IP addresses, or absolute local paths were found. The only matches were the loopback address `127.0.0.1` in test/documentation guidance and reserved `example.com` username/password URL fixtures used to test credential rejection.
+- **Git history and metadata:** The history contains only the placeholder-authored release commits created with `git -c user.name="YOUR NAME" -c user.email="YOUR_USERNAME@example.com"` (no global Git configuration was changed). A scan of all commit diffs for the same secret/path patterns found no matches. No remote is configured; nothing was pushed or published.
+- **Package and lockfile:** The packed tarball includes only the 17 documentation, metadata, and runtime source files listed above; `npm pack --dry-run` and the installed tarball were inspected. The lockfile contains only public npm registry URLs.
+- **Release hygiene:** No destructive Git commands were used, no credentials or environment files exist in the working tree, and temporary test servers, capture harnesses, tarballs, and verification checkouts live outside the repository and are not tracked.
 
 ## Platform verification matrix
 
@@ -140,10 +152,10 @@ PENDING — results of the tracked-file scan, `git ls-files`, `npm pack` inspect
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| README accuracy | PENDING | Pending final link check and clean-clone state. |
-| Installation instructions | PENDING | Pending clean-clone install. |
-| Usage instructions | PENDING | Pending final README/link review. |
-| CLI commands | PENDING | Pending final command verification. |
-| Feature documentation | PASS | 22 required sections and feature mapping above match source and tests. |
-| Links | PENDING | Pending link checker run. |
-| Privacy audit | PENDING | Pending tracked-file/history scan. |
+| README accuracy | PASS | All 22 required numbered sections are present in order; the `--help` block exactly equals `formatHelp()`; the example output block exactly equals the captured PTY output; documented metadata, dependencies, CLI messages, and feature claims match `package.json`, `src/`, and passing tests. Clean-clone test and install checks passed. |
+| Installation instructions | PASS | Clean clone `npm ci` (59 packages), `npm test` 76/76, `npm start` piped mock run exit 0; `npm link` and `apilab --version`; `npm install -g .`; isolated-prefix tarball install; local `git+file://` install. The `YOUR_USERNAME` GitHub clone/install URLs are explicitly labeled placeholder templates and remain unverified. |
+| Usage instructions | PASS | Interactive PTY run with six generic URLs and copy action `1` exited 0; piped `npm start`, `node src/index.js`, and `apilab --concurrency 3 --timeout 5000` runs exited 0; menu, EOF, clipboard, timeout, error, and exit-code behavior are covered by tests and manual checks. |
+| CLI commands | PASS | `apilab --help`, `apilab --version`, `apilab --bogus`, missing/invalid option values, `npm start`, `node src/index.js`, `npm link`, and `npm install -g .` were executed. Unknown option, positional URL, missing value, and range errors exit 1 with the documented messages; `github:YOUR_USERNAME/ApiLab` is an unexecuted placeholder template. |
+| Feature documentation | PASS | The 22-section mapping and feature-to-source-to-test checklist above cover every documented feature with a matching source module and automated or manual evidence. |
+| Links | PASS | All 23 internal anchors and 6 local file links resolve. The three `npmjs.com` package links returned HTTP 403 to automated web clients (bot protection), so page rendering was not verified, but the package identities and versions were confirmed through `npm view` (`cli-table3@0.6.5`, `clipboardy@5.3.2`, `picocolors@1.1.1`). GitHub links using `YOUR_USERNAME` are clearly labeled placeholders and are not live. |
+| Privacy audit | PASS | 35 tracked files scanned; no secrets, personal data, personal emails, LAN IPs, or absolute local paths. `.gitignore` and `git check-ignore` confirmed sensitive/generated paths are ignored; all commits use placeholder identity; history diff scan clean; tarball has only 17 allowed files; lockfile uses public registry URLs only; no remote/push/publish. |
