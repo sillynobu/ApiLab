@@ -20,7 +20,7 @@ Once this repository is published on GitHub, use GitHub's private vulnerability 
 3. Under **Reporting**, select **Report a vulnerability**.
 4. Submit the report through the private GitHub advisory form.
 
-This repository uses the `YOUR_USERNAME/ApiLab` placeholder until it is published; no private contact address is included here. If private vulnerability reporting is not enabled on the published repository, ask the maintainer to enable it through the repository's Security settings rather than disclosing details publicly.
+This repository uses the `sillynobu/ApiLab` placeholder until it is published; no private contact address is included here. If private vulnerability reporting is not enabled on the published repository, ask the maintainer to enable it through the repository's Security settings rather than disclosing details publicly.
 
 ### What to include
 

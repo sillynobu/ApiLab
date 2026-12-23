@@ -35,7 +35,7 @@ ApiLab is intentionally narrow: it only tests URLs you type or paste, it does no
 
 The package name is `apilab`, the installed command is `apilab`, and the current version is `1.0.0` (see [package.json](package.json)).
 
-> **Repository placeholders:** This source tree uses `YOUR_USERNAME` and `YOUR NAME` as placeholders in `package.json` and `LICENSE`. Replace them with your own details before publishing. The commands that contain `YOUR_USERNAME` only work after the repository exists at that GitHub path.
+> **Repository placeholders:** This source tree uses `sillynobu` and `nobu` as placeholders in `package.json` and `LICENSE`. Replace them with your own details before publishing. The commands that contain `sillynobu` only work after the repository exists at that GitHub path.
 
 ## 2. Features
 
@@ -69,10 +69,10 @@ The package name is `apilab`, the installed command is `apilab`, and the current
 
 ## 4. Installation
 
-The repository URL below uses the `YOUR_USERNAME` placeholder. It works once you have created the GitHub repository at that path, or when you substitute the URL of your fork or clone. The local clone, install, and test workflow was verified from a clean clone during release checks; see [docs/VERIFICATION.md](docs/VERIFICATION.md).
+The repository URL below uses the `sillynobu` placeholder. It works once you have created the GitHub repository at that path, or when you substitute the URL of your fork or clone. The local clone, install, and test workflow was verified from a clean clone during release checks; see [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ```sh
-git clone https://github.com/YOUR_USERNAME/ApiLab.git
+git clone https://github.com/sillynobu/ApiLab.git
 cd ApiLab
 npm install
 ```
@@ -115,10 +115,10 @@ node src/index.js
 Once the repository is published, install the package globally from GitHub:
 
 ```sh
-npm install -g github:YOUR_USERNAME/ApiLab
+npm install -g github:sillynobu/ApiLab
 ```
 
-Replace `YOUR_USERNAME` with the GitHub account or organization that owns the repository. The exact `github:YOUR_USERNAME/ApiLab` URL is a template and cannot be executed until the repository is published under that name. GitHub-hosted installation uses the same `bin` configuration as the other install methods.
+Replace `sillynobu` with the GitHub account or organization that owns the repository. The exact `github:sillynobu/ApiLab` URL is a template and cannot be executed until the repository is published under that name. GitHub-hosted installation uses the same `bin` configuration as the other install methods.
 
 You can also install globally from a local clone or extracted release:
 
@@ -562,10 +562,10 @@ See [docs/VERIFICATION.md](docs/VERIFICATION.md) for the feature-to-source-to-te
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow. In short:
 
 1. Fork the repository on GitHub.
-2. Clone your fork, replacing `YOUR_USERNAME` with your GitHub username:
+2. Clone your fork, replacing `sillynobu` with your GitHub username:
 
    ```sh
-   git clone https://github.com/YOUR_USERNAME/ApiLab.git
+   git clone https://github.com/sillynobu/ApiLab.git
    cd ApiLab
    ```
 
@@ -618,4 +618,4 @@ No absolute local filesystem paths, personal IP addresses, personal API URLs, cr
 
 ApiLab is released under the [MIT License](LICENSE).
 
-The copyright line in `LICENSE` currently reads `Copyright (c) 2026 YOUR NAME`. Replace `YOUR NAME` with the actual copyright holder before publishing. No ownership is claimed by this placeholder.
+The copyright line in `LICENSE` currently reads `Copyright (c) 2026 nobu`. Replace `nobu` with the actual copyright holder before publishing. No ownership is claimed by this placeholder.
